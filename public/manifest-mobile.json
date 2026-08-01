@@ -1,0 +1,32 @@
+{
+  "name": "Puntograf Móvil",
+  "short_name": "Puntograf",
+  "description": "Gestión móvil de Cuentas Personales, Monitoreo de Jornada y Estados de Cuenta",
+  "start_url": "/movil?v=1",
+  "scope": "/movil",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "https://019c04b0-4447-7d23-bc64-9adfba7a08fb.mochausercontent.com/puntograf-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://019c04b0-4447-7d23-bc64-9adfba7a08fb.mochausercontent.com/puntograf-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://019c04b0-4447-7d23-bc64-9adfba7a08fb.mochausercontent.com/puntograf-icon.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

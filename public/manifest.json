@@ -1,0 +1,18 @@
+{
+  "name": "Puntograf - Órdenes de Pedido",
+  "short_name": "Puntograf",
+  "description": "Sistema de gestión de órdenes de pedido y remisiones para Puntograf Digital SAS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "https://019c04b0-4447-7d23-bc64-9adfba7a08fb.mochausercontent.com/puntograf-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

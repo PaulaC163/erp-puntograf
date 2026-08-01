@@ -1,0 +1,1117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Toast animation */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* Toast animation from top - centrado */
+@keyframes slide-in-top {
+  from {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-top {
+  animation: slide-in-top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade in animation for retenciones */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Nueva Orden button - Animated gradient aurora effect with sparkles */
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes bounce-elastic {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.08);
+  }
+  50% {
+    transform: scale(0.96);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes sparkle-float {
+  0% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1);
+  }
+  100% {
+    transform: translateY(-20px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes subtle-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 10px 30px -5px rgba(6, 182, 212, 0.3), 0 0 15px rgba(14, 165, 233, 0.2);
+  }
+  50% {
+    box-shadow: 0 15px 40px -5px rgba(6, 182, 212, 0.5), 0 0 25px rgba(14, 165, 233, 0.4);
+  }
+}
+
+.btn-nueva-orden {
+  /* Azul eléctrico: Azul brillante → Turquesa → Azul marino */
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4, #0284c7, #0ea5e9);
+  background-size: 300% 300%;
+  animation: gradient-flow 4s ease infinite, gentle-float 3s ease-in-out infinite, subtle-glow-pulse 2.5s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.btn-nueva-orden::before,
+.btn-nueva-orden::after {
+  content: '✦';
+  position: absolute;
+  font-size: 10px;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+.btn-nueva-orden::before {
+  top: -5px;
+  right: 10px;
+}
+
+.btn-nueva-orden::after {
+  bottom: -5px;
+  left: 15px;
+}
+
+.btn-nueva-orden:hover::before {
+  animation: sparkle-float 1s ease-out infinite;
+}
+
+.btn-nueva-orden:hover::after {
+  animation: sparkle-float 1s ease-out 0.3s infinite;
+}
+
+.btn-nueva-orden:hover {
+  animation: gradient-flow 4s ease infinite, bounce-elastic 0.6s ease, subtle-glow-pulse 2.5s ease-in-out infinite;
+  box-shadow: 0 15px 40px -5px rgba(6, 182, 212, 0.6), 0 0 30px rgba(14, 165, 233, 0.5);
+}
+
+/* Additional sparkle particles */
+.btn-nueva-orden .sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.8);
+}
+
+.btn-nueva-orden:hover .sparkle:nth-child(1) {
+  top: 20%;
+  left: 10%;
+  animation: sparkle 1.2s ease-in-out infinite;
+}
+
+.btn-nueva-orden:hover .sparkle:nth-child(2) {
+  top: 60%;
+  right: 15%;
+  animation: sparkle 1.2s ease-in-out 0.4s infinite;
+}
+
+.btn-nueva-orden:hover .sparkle:nth-child(3) {
+  bottom: 20%;
+  left: 40%;
+  animation: sparkle 1.2s ease-in-out 0.8s infinite;
+}
+
+/* Botón Imprimir - Pulse animation with printer glow */
+@keyframes printer-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.btn-imprimir {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.btn-imprimir:hover {
+  animation: printer-pulse 1.5s ease-in-out infinite;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -5px rgba(34, 197, 94, 0.4);
+}
+
+.btn-imprimir:hover svg {
+  animation: icon-pulse 1s ease-in-out infinite;
+}
+
+/* Botón PDF - Shimmer bounce effect */
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes pdf-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.btn-pdf {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-pdf::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.btn-pdf:hover {
+  animation: pdf-bounce 0.6s ease-in-out infinite;
+  box-shadow: 0 8px 20px -5px rgba(220, 38, 38, 0.4);
+}
+
+.btn-pdf:hover::before {
+  animation: shimmer 1s ease-in-out infinite;
+}
+
+/* Botón Imprimir PDF Verde - Documentos flotantes saliendo */
+@keyframes paper-float {
+  0% {
+    transform: translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1) rotate(5deg);
+  }
+  100% {
+    transform: translateY(-30px) scale(0.8) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes green-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px -2px rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    box-shadow: 0 8px 25px -3px rgba(34, 197, 94, 0.6), 0 0 20px rgba(34, 197, 94, 0.4);
+  }
+}
+
+.btn-imprimir-pdf {
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s ease;
+}
+
+/* Mini documentos flotantes */
+.btn-imprimir-pdf::before,
+.btn-imprimir-pdf::after {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 14px;
+  background: white;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  top: 0;
+}
+
+.btn-imprimir-pdf::before {
+  left: 25%;
+}
+
+.btn-imprimir-pdf::after {
+  right: 25%;
+}
+
+.btn-imprimir-pdf:hover {
+  animation: green-glow-pulse 1.5s ease-in-out infinite;
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-imprimir-pdf:hover::before {
+  animation: paper-float 1.2s ease-out infinite;
+}
+
+.btn-imprimir-pdf:hover::after {
+  animation: paper-float 1.2s ease-out 0.3s infinite;
+}
+
+/* Botón Almuerzo - Coffee steam animation */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-8px) scaleX(1.2);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-16px) scaleX(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes coffee-warm {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 15px 3px rgba(249, 115, 22, 0.3);
+  }
+}
+
+.btn-almuerzo {
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s ease;
+}
+
+.btn-almuerzo::before,
+.btn-almuerzo::after {
+  content: '~';
+  position: absolute;
+  top: -8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-almuerzo::before {
+  left: 30%;
+}
+
+.btn-almuerzo::after {
+  left: 50%;
+  animation-delay: 0.3s;
+}
+
+.btn-almuerzo:hover {
+  animation: coffee-warm 1.5s ease-in-out infinite;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -5px rgba(249, 115, 22, 0.5);
+}
+
+.btn-almuerzo:hover::before,
+.btn-almuerzo:hover::after {
+  animation: steam-rise 1.2s ease-in-out infinite;
+}
+
+.btn-almuerzo:hover::after {
+  animation-delay: 0.4s;
+}
+
+/* Botón Fin Descanso - Return wave animation */
+@keyframes return-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 30px rgba(59, 130, 246, 0.3);
+  }
+}
+
+@keyframes arrow-bounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.btn-fin-descanso {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-fin-descanso::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 10px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 2px;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.btn-fin-descanso:hover {
+  animation: return-glow 1.5s ease-in-out infinite;
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-fin-descanso:hover svg {
+  animation: arrow-bounce 0.8s ease-in-out infinite;
+}
+
+/* Botón Buscar (morado) - Searching wave pulse con lupa rotando */
+@keyframes search-wave {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(147, 51, 234, 0);
+  }
+}
+
+@keyframes search-icon-rotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.btn-buscar {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.btn-buscar:hover {
+  animation: search-wave 1.8s ease-in-out infinite;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -5px rgba(147, 51, 234, 0.5);
+}
+
+.btn-buscar:hover svg {
+  animation: search-icon-rotate 1.2s ease-in-out infinite;
+}
+
+/* Page entrance animations - MUY VISIBLE y elegante */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.95);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes page-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.page-enter {
+  animation: page-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.page-exit {
+  animation: page-exit 300ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Celebration message animations */
+@keyframes shrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-shrink {
+  animation: shrink linear forwards;
+}
+
+/* Borde rotatorio lento para círculo de tiempo trabajado */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+/* Efecto holográfico para círculo ACTIVO */
+@keyframes holographic-border {
+  0%, 100% {
+    background: conic-gradient(
+      from 0deg,
+      #06b6d4,
+      #3b82f6,
+      #8b5cf6,
+      #d946ef,
+      #ec4899,
+      #06b6d4
+    );
+    transform: rotate(0deg);
+  }
+  50% {
+    background: conic-gradient(
+      from 180deg,
+      #06b6d4,
+      #3b82f6,
+      #8b5cf6,
+      #d946ef,
+      #ec4899,
+      #06b6d4
+    );
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes holographic-glow {
+  0%, 100% {
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.4), rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.2));
+    opacity: 0.6;
+  }
+  33% {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.4), rgba(217, 70, 239, 0.3), rgba(6, 182, 212, 0.2));
+    opacity: 0.8;
+  }
+  66% {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.4), rgba(236, 72, 153, 0.3), rgba(59, 130, 246, 0.2));
+    opacity: 0.7;
+  }
+}
+
+.animate-holographic-border {
+  animation: holographic-border 3s linear infinite;
+}
+
+.animate-holographic-glow {
+  animation: holographic-glow 4s ease-in-out infinite;
+}
+
+/* Efectos de Energía Eléctrica */
+@keyframes electric-glow {
+  0%, 100% {
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.4), rgba(59, 130, 246, 0.3));
+    opacity: 0.6;
+  }
+  25% {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.5), rgba(251, 191, 36, 0.2));
+    opacity: 0.8;
+  }
+  50% {
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.6), rgba(96, 165, 250, 0.3));
+    opacity: 0.7;
+  }
+  75% {
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.5), rgba(251, 191, 36, 0.3));
+    opacity: 0.9;
+  }
+}
+
+@keyframes electric-spark-1 {
+  0%, 100% {
+    transform: rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes electric-spark-2 {
+  0%, 100% {
+    transform: rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes electric-spark-3 {
+  0%, 100% {
+    transform: rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes spark-1 {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  20% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes spark-2 {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  40% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  60% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.animate-electric-glow {
+  animation: electric-glow 3s ease-in-out infinite;
+}
+
+.animate-electric-spark-1 {
+  animation: electric-spark-1 2s linear infinite;
+}
+
+.animate-electric-spark-2 {
+  animation: electric-spark-2 3s linear infinite;
+}
+
+.animate-electric-spark-3 {
+  animation: electric-spark-3 2.5s linear infinite;
+}
+
+.animate-spark-1 {
+  animation: spark-1 4s ease-in-out infinite;
+}
+
+.animate-spark-2 {
+  animation: spark-2 4s ease-in-out infinite;
+}
+
+/* Efectos de Gradiente Líquido */
+@keyframes liquid-glow {
+  0%, 100% {
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.2), rgba(240, 147, 251, 0.15));
+  }
+  33% {
+    background: radial-gradient(circle, rgba(250, 112, 154, 0.3), rgba(254, 225, 64, 0.2), rgba(48, 207, 208, 0.15));
+  }
+  66% {
+    background: radial-gradient(circle, rgba(79, 172, 254, 0.3), rgba(102, 126, 234, 0.2), rgba(168, 237, 234, 0.15));
+  }
+}
+
+@keyframes liquid-flow-1 {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes liquid-flow-2 {
+  0% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bubble-1 {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+@keyframes bubble-2 {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.15);
+    opacity: 0.6;
+  }
+}
+
+@keyframes bubble-3 {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(-4px) translateY(-7px) scale(1.18);
+    opacity: 0.65;
+  }
+}
+
+.animate-liquid-glow {
+  animation: liquid-glow 6s ease-in-out infinite;
+}
+
+.animate-liquid-flow-1 {
+  animation: liquid-flow-1 8s ease-in-out infinite;
+}
+
+.animate-liquid-flow-2 {
+  animation: liquid-flow-2 10s ease-in-out infinite;
+}
+
+.animate-bubble-1 {
+  animation: bubble-1 3s ease-in-out infinite;
+}
+
+.animate-bubble-2 {
+  animation: bubble-2 4s ease-in-out infinite 0.5s;
+}
+
+.animate-bubble-3 {
+  animation: bubble-3 3.5s ease-in-out infinite 1s;
+}
+
+/* Efectos de Neón Futurista */
+@keyframes neon-glow {
+  0%, 100% {
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.5), rgba(8, 145, 178, 0.3));
+  }
+  50% {
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.7), rgba(8, 145, 178, 0.4));
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes neon-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.8;
+  }
+  97% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0.9;
+  }
+  99% {
+    opacity: 1;
+  }
+}
+
+@keyframes neon-text-pulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(6, 182, 212, 1);
+  }
+  50% {
+    opacity: 0.9;
+    text-shadow: 0 0 20px rgba(6, 182, 212, 1), 0 0 30px rgba(6, 182, 212, 0.6);
+  }
+}
+
+@keyframes scanner-line-1 {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes scanner-line-2 {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes neon-sparkle-1 {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes neon-sparkle-2 {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-neon-glow {
+  animation: neon-glow 3s ease-in-out infinite;
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 5s ease-in-out infinite;
+}
+
+.animate-neon-text-pulse {
+  animation: neon-text-pulse 2s ease-in-out infinite;
+}
+
+.animate-scanner-line-1 {
+  animation: scanner-line-1 3s linear infinite;
+}
+
+.animate-scanner-line-2 {
+  animation: scanner-line-2 3s linear infinite 1.5s;
+}
+
+.animate-neon-sparkle-1 {
+  animation: neon-sparkle-1 2s ease-in-out infinite;
+}
+
+.animate-neon-sparkle-2 {
+  animation: neon-sparkle-2 2.5s ease-in-out infinite 0.5s;
+}
+
+/* Efectos de Hexágono Tech */
+@keyframes hex-glow {
+  0%, 100% {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.3), rgba(139, 92, 246, 0.2));
+  }
+  33% {
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.5), rgba(139, 92, 246, 0.3), rgba(59, 130, 246, 0.2));
+  }
+  66% {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.3), rgba(6, 182, 212, 0.2));
+  }
+}
+
+@keyframes hex-border-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.85;
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes hex-corner-1 {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.4);
+  }
+}
+
+@keyframes hex-corner-2 {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes hex-corner-3 {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes hex-corner-4 {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.35);
+  }
+}
+
+@keyframes hex-corner-5 {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes hex-corner-6 {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+
+.animate-hex-glow {
+  animation: hex-glow 5s ease-in-out infinite;
+}
+
+.animate-hex-border-pulse {
+  animation: hex-border-pulse 3s ease-in-out infinite;
+}
+
+.animate-hex-corner-1 {
+  animation: hex-corner-1 2s ease-in-out infinite;
+}
+
+.animate-hex-corner-2 {
+  animation: hex-corner-2 2.3s ease-in-out infinite 0.2s;
+}
+
+.animate-hex-corner-3 {
+  animation: hex-corner-3 2.5s ease-in-out infinite 0.4s;
+}
+
+.animate-hex-corner-4 {
+  animation: hex-corner-4 2.2s ease-in-out infinite 0.6s;
+}
+
+.animate-hex-corner-5 {
+  animation: hex-corner-5 2.4s ease-in-out infinite 0.8s;
+}
+
+.animate-hex-corner-6 {
+  animation: hex-corner-6 2.6s ease-in-out infinite 1s;
+}
+
+/* Print styles - Force landscape orientation */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}

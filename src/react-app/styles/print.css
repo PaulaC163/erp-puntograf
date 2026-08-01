@@ -1,0 +1,339 @@
+/* Estilos de impresión tipo membrete para reportes en formato carta */
+
+@media print {
+  /* Reset general */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Ocultar elementos que no son de impresión */
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Forzar visibilidad de contenedores de impresión */
+  .print-container,
+  .print-report {
+    display: block !important;
+    visibility: visible !important;
+  }
+  
+  /* Ocultar elementos de navegación y controles específicos */
+  button:not(.print-container button):not(.print-report button),
+  header:not(.print-container header):not(.print-report header),
+  nav:not(.print-container nav):not(.print-report nav) {
+    display: none !important;
+  }
+  
+  /* Ocultar SVGs excepto los que están dentro de contenedores de impresión */
+  svg:not(.print-container svg):not(.print-report svg):not(.contact-icon) {
+    display: none !important;
+  }
+  
+  /* Mostrar membrete solo en impresión */
+  .print-letterhead {
+    display: flex !important;
+  }
+  
+  /* Configuración de página - orientación definida por la impresora */
+  @page {
+    size: auto;
+    margin: 0.75in 0.5in 0.75in 0.5in;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    font-family: 'Arial', sans-serif;
+    font-size: 9pt;
+    line-height: 1.3;
+    color: #000;
+  }
+  
+  /* Membrete - Encabezado con logo y datos - SIMPLIFICADO */
+  .print-letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10pt;
+    padding-bottom: 6pt;
+    border-bottom: 1.5pt solid #000;
+  }
+  
+  .print-letterhead-logo {
+    flex: 0 0 auto;
+  }
+  
+  .print-letterhead-logo img {
+    height: 45pt !important;
+    width: auto !important;
+    max-width: 110pt !important;
+    object-fit: contain;
+  }
+  
+  .print-letterhead-info {
+    flex: 1;
+    text-align: left;
+    padding-left: 15pt;
+  }
+  
+  .print-letterhead-info h1 {
+    font-size: 13pt;
+    font-weight: bold;
+    margin: 0 0 3pt 0;
+    color: #000;
+    letter-spacing: 0.3pt;
+  }
+  
+  .print-letterhead-info p {
+    font-size: 9pt;
+    margin: 1pt 0;
+    color: #000;
+    line-height: 1.3;
+  }
+  
+  .print-letterhead-info .print-user {
+    font-weight: 700;
+    font-size: 9pt;
+    color: #000;
+  }
+  
+  /* Contenedor principal del reporte */
+  .print-container {
+    width: 100%;
+    max-width: 7.5in; /* Ancho carta menos márgenes */
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  /* Cabecera del reporte */
+  .print-header {
+    margin-bottom: 8pt;
+    padding-bottom: 6pt;
+    border-bottom: 1.5pt solid #000;
+  }
+  
+  /* Logo de la empresa */
+  .print-logo {
+    height: 40pt !important;
+    width: auto !important;
+    object-fit: contain;
+  }
+  
+  /* Información de la empresa */
+  .company-info h3 {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 0 0 3pt 0;
+    color: #000;
+  }
+  
+  .company-info p {
+    font-size: 8pt;
+    margin: 0;
+    color: #000;
+  }
+  
+  /* Información del documento (fecha, orden, vendedor) */
+  .document-info {
+    text-align: right;
+  }
+  
+  .document-info h2 {
+    font-size: 10pt;
+    font-weight: bold;
+    margin: 0 0 4pt 0;
+    color: #000;
+  }
+  
+  .document-info label {
+    font-size: 7pt;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .document-info input {
+    font-size: 8pt;
+    border: 0.5pt solid #999;
+    padding: 2pt 4pt;
+    background: #f5f5f5;
+  }
+  
+  /* Tabla principal de jornada - ESTILO LIMPIO como Estados de Cuenta */
+  .print-jornada-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0;
+    font-size: 8pt;
+  }
+  
+  .print-jornada-table thead th {
+    background: #4472C4 !important; /* Azul corporativo como Estados de Cuenta */
+    border: 0.5pt solid #000;
+    padding: 3pt 2pt;
+    font-weight: 600;
+    text-align: center;
+    font-size: 8pt;
+    color: #FFFFFF !important;
+  }
+  
+  .print-jornada-table tbody td {
+    background: #FFFFFF !important; /* Fondo blanco sin colores */
+    border: 0.5pt solid #CCCCCC;
+    padding: 2pt;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 8pt;
+    color: #000;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .print-jornada-table tbody td:first-child,
+  .print-jornada-table tbody td:nth-child(2) {
+    text-align: left;
+    font-size: 7pt;
+  }
+  
+  .print-jornada-table tfoot td {
+    background: #F2F2F2 !important; /* Gris muy claro para totales */
+    border: 0.5pt solid #000;
+    padding: 4pt;
+    font-weight: 700;
+    font-size: 9pt;
+    color: #000;
+  }
+  
+  /* Colores de tintas */
+  tbody td[style*="color: #00BFFF"] { color: #0080ff !important; } /* Cyan */
+  tbody td[style*="color: #FF00FF"] { color: #ff0080 !important; } /* Magenta */
+  tbody td[style*="color: #FFD700"] { color: #cc9900 !important; } /* Yellow */
+  tbody td[style*="color: #800080"] { color: #800080 !important; } /* DQ */
+  
+  /* Pie de página con totales y observaciones */
+  .print-footer-section {
+    margin-top: 8pt;
+    page-break-inside: avoid;
+  }
+  
+  .print-observations {
+    font-size: 8pt;
+  }
+  
+  .print-observations label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2pt;
+  }
+  
+  .print-observations textarea {
+    border: 0.5pt solid #666;
+    padding: 3pt;
+    font-size: 7pt;
+    min-height: 30pt;
+    background: white;
+    resize: none;
+  }
+  
+  /* Sección de firma */
+  .print-firma {
+    font-size: 7pt;
+    text-align: center;
+  }
+  
+  .print-firma p {
+    margin: 2pt 0;
+  }
+  
+  /* Totales */
+  .print-totals-row {
+    margin-top: 6pt;
+    page-break-inside: avoid;
+  }
+  
+  .print-totals-box {
+    background: white;
+    border: 1pt solid #000;
+    padding: 6pt;
+  }
+  
+  .print-totals-box .font-semibold {
+    font-weight: 600;
+  }
+  
+  /* Resumen de liquidación (para Jornada Laboral) - ESTILO LIMPIO */
+  .print-summary {
+    margin-top: 10pt;
+    page-break-inside: avoid;
+  }
+  
+  .print-summary-title {
+    background: #4472C4 !important; /* Azul corporativo */
+    padding: 5pt;
+    border: 0.5pt solid #000;
+    text-align: center;
+  }
+  
+  .print-summary-title h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    margin: 0;
+    color: #FFFFFF !important;
+  }
+  
+  .print-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+  
+  .print-summary-table thead th {
+    background: #4472C4 !important; /* Azul corporativo */
+    border: 0.5pt solid #000;
+    padding: 3pt;
+    font-weight: 600;
+    font-size: 8pt;
+    color: #FFFFFF !important;
+  }
+  
+  .print-summary-table tbody td {
+    background: #FFFFFF !important; /* Fondo blanco */
+    border: 0.5pt solid #CCCCCC;
+    padding: 3pt;
+    font-size: 8pt;
+    color: #000;
+  }
+  
+  .print-total-row td {
+    background: #F2F2F2 !important; /* Gris claro para totales */
+    border: 0.5pt solid #000;
+    padding: 5pt;
+    font-weight: 700;
+    font-size: 9pt;
+    color: #000;
+  }
+  
+  /* Íconos de contacto */
+  .contact-icon {
+    display: inline-block;
+    width: 10pt;
+    height: 10pt;
+    vertical-align: middle;
+  }
+  
+  /* Evitar saltos de página en elementos críticos */
+  tr,
+  .print-header,
+  .print-footer-section,
+  .print-summary {
+    page-break-inside: avoid;
+  }
+  
+  /* Asegurar que los bordes se impriman */
+  table,
+  th,
+  td {
+    border-color: #000 !important;
+  }
+}
